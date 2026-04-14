@@ -7,6 +7,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.sql.SQLException;
 
@@ -24,14 +25,20 @@ public class OwnerFormServlet extends HttpServlet {
                 if (owner != null) req.setAttribute("owner", owner);
             }
             req.getRequestDispatcher("/WEB-INF/views/owner-form.jsp").forward(req, resp);
-        } catch (SQLException e) { throw new ServletException(e); }
+        } catch (SQLException e) {
+            throw new ServletException(e);
+        }
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getParameter("action");
         if ("delete".equals(action)) {
-            try { ownerDao.delete(Integer.parseInt(req.getParameter("id"))); } catch (SQLException e) { throw new ServletException(e); }
+            try {
+                ownerDao.delete(Integer.parseInt(req.getParameter("id")));
+            } catch (SQLException e) {
+                throw new ServletException(e);
+            }
             resp.sendRedirect(req.getContextPath() + "/owners");
             return;
         }

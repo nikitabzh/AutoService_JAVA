@@ -1,6 +1,7 @@
 package com.autoservice.dao;
 
 import com.autoservice.model.Service;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -96,11 +97,13 @@ public class ServiceDao {
             String sql = "UPDATE services SET vehicle_id=?, employee_id=?, service_date=?, issue_description=?, repair_description=?, completed_date=? WHERE id=?";
             try (Connection c = DbUtil.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
                 p.setInt(1, s.getVehicleId());
-                if (s.getEmployeeId() != null) p.setInt(2, s.getEmployeeId()); else p.setNull(2, Types.INTEGER);
+                if (s.getEmployeeId() != null) p.setInt(2, s.getEmployeeId());
+                else p.setNull(2, Types.INTEGER);
                 p.setDate(3, s.getServiceDate());
                 p.setString(4, s.getIssueDescription());
                 p.setString(5, s.getRepairDescription());
-                if (s.getCompletedDate() != null) p.setDate(6, s.getCompletedDate()); else p.setNull(6, Types.DATE);
+                if (s.getCompletedDate() != null) p.setDate(6, s.getCompletedDate());
+                else p.setNull(6, Types.DATE);
                 p.setInt(7, s.getId());
                 p.executeUpdate();
             }
@@ -108,11 +111,13 @@ public class ServiceDao {
             String sql = "INSERT INTO services (vehicle_id, employee_id, service_date, issue_description, repair_description, completed_date) VALUES (?, ?, ?, ?, ?, ?)";
             try (Connection c = DbUtil.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
                 p.setInt(1, s.getVehicleId());
-                if (s.getEmployeeId() != null) p.setInt(2, s.getEmployeeId()); else p.setNull(2, Types.INTEGER);
+                if (s.getEmployeeId() != null) p.setInt(2, s.getEmployeeId());
+                else p.setNull(2, Types.INTEGER);
                 p.setDate(3, s.getServiceDate());
                 p.setString(4, s.getIssueDescription());
                 p.setString(5, s.getRepairDescription());
-                if (s.getCompletedDate() != null) p.setDate(6, s.getCompletedDate()); else p.setNull(6, Types.DATE);
+                if (s.getCompletedDate() != null) p.setDate(6, s.getCompletedDate());
+                else p.setNull(6, Types.DATE);
                 p.executeUpdate();
             }
         }

@@ -27,7 +27,7 @@ public class OwnerListServlet extends HttpServlet {
                 page = Math.max(1, Integer.parseInt(req.getParameter("page")));
             }
             int total = ownerDao.countOwners(q);
-            int pages = (int)Math.ceil((double)total / pageSize);
+            int pages = (int) Math.ceil((double) total / pageSize);
             if (page > pages && pages > 0) page = pages;
             List<Owner> owners = ownerDao.findOwners(q, page, pageSize);
             req.setAttribute("owners", owners);

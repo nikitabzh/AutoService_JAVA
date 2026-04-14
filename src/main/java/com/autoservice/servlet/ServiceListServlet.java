@@ -7,6 +7,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
@@ -28,7 +29,7 @@ public class ServiceListServlet extends HttpServlet {
             }
 
             int total = serviceDao.countServices(q, status);
-            int pages = (int)Math.ceil((double)total / pageSize);
+            int pages = (int) Math.ceil((double) total / pageSize);
             if (page > pages && pages > 0) page = pages;
 
             List<Service> services = serviceDao.findServices(q, status, page, pageSize);
