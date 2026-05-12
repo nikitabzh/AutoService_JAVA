@@ -7,12 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OwnerDao {
-    
-    
-    
+
+
     public List<Owner> findOwners(String query, int page, int pageSize) throws SQLException {
-        
-        
+
+
         int offset = (page - 1) * pageSize;
         String sql = "SELECT id, last_name, first_name, middle_name, phone FROM owners WHERE " +
                 "(lower(last_name) LIKE ? OR lower(first_name) LIKE ? OR lower(middle_name) LIKE ? OR phone LIKE ?) " +

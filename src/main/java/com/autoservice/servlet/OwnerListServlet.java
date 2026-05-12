@@ -7,13 +7,14 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
 @WebServlet(name = "OwnerListServlet", urlPatterns = "/owners")
 public class OwnerListServlet extends HttpServlet {
-    private final OwnerService ownerService = new OwnerService(); // Теперь используем Service!
+    private final OwnerService ownerService = new OwnerService();
     private final int pageSize = 15;
 
     @Override
@@ -23,7 +24,6 @@ public class OwnerListServlet extends HttpServlet {
         try {
             if (req.getParameter("page") != null) page = Math.max(1, Integer.parseInt(req.getParameter("page")));
 
-            // Вся математика пагинации ушла в сервис! Контроллер стал "тонким"
             int pages = ownerService.getPagesCount(q, pageSize);
             if (page > pages && pages > 0) page = pages;
 
@@ -34,6 +34,8 @@ public class OwnerListServlet extends HttpServlet {
             req.setAttribute("page", page);
             req.setAttribute("pages", pages);
             req.getRequestDispatcher("/WEB-INF/views/owners.jsp").forward(req, resp);
-        } catch (SQLException e) { throw new ServletException(e); }
+        } catch (SQLException e) {
+            throw new ServletException(e);
+        }
     }
 }

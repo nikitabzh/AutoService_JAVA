@@ -6,6 +6,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.sql.SQLException;
 
@@ -21,6 +22,8 @@ public class StatsServlet extends HttpServlet {
             req.setAttribute("totalServices", statsService.getTotalServices());
             req.setAttribute("popularBrand", statsService.getMostPopularBrand());
             req.getRequestDispatcher("/WEB-INF/views/stats.jsp").forward(req, resp);
-        } catch (SQLException e) { throw new ServletException(e); }
+        } catch (SQLException e) {
+            throw new ServletException(e);
+        }
     }
 }

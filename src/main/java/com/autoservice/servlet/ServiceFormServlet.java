@@ -8,6 +8,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.sql.Date;
 import java.sql.SQLException;
@@ -28,7 +29,9 @@ public class ServiceFormServlet extends HttpServlet {
             }
             req.setAttribute("employees", employeeService.getAllEmployees());
             req.getRequestDispatcher("/WEB-INF/views/service-form.jsp").forward(req, resp);
-        } catch (SQLException e) { throw new ServletException(e); }
+        } catch (SQLException e) {
+            throw new ServletException(e);
+        }
     }
 
     @Override
@@ -56,6 +59,8 @@ public class ServiceFormServlet extends HttpServlet {
                 repairService.saveRepair(s);
             }
             resp.sendRedirect(req.getContextPath() + "/services");
-        } catch (Exception e) { throw new ServletException(e); }
+        } catch (Exception e) {
+            throw new ServletException(e);
+        }
     }
 }
