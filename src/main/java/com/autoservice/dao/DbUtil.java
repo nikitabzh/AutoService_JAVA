@@ -11,7 +11,7 @@ public class DbUtil {
 
     static {
         try {
-            Class.forName("org.postgresql.Driver");
+            Class.forName("org.postgresql.Driver"); //загрузка драйвера
         } catch (ClassNotFoundException e) {
             throw new RuntimeException("PostgreSQL JDBC Driver not found", e);
         }

@@ -20,7 +20,7 @@ public class VehicleDao {
             p.setInt(4, offset);
             ResultSet rs = p.executeQuery();
             List<Vehicle> result = new ArrayList<>();
-            while (rs.next()) {
+            while (rs.next()) {//берем данные из строки результата и передаем их в конструктор класса
                 result.add(new Vehicle(rs.getInt("id"), rs.getInt("owner_id"), rs.getString("plate_number"), rs.getString("brand"), rs.getInt("manufacture_year")));
             }
             return result;

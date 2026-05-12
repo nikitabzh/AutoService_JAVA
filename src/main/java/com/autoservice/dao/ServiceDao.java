@@ -17,7 +17,7 @@ public class ServiceDao {
                         "WHERE (lower(v.plate_number) LIKE ? OR lower(s.issue_description) LIKE ?) "
         );
 
-        if ("completed".equals(status)) {
+        if ("completed".equals(status)) {   //фильтрация по статусу
             sql.append(" AND s.completed_date IS NOT NULL ");
         } else if ("processing".equals(status)) {
             sql.append(" AND s.completed_date IS NULL ");
@@ -50,7 +50,7 @@ public class ServiceDao {
         }
     }
 
-    public int countServices(String query, String status) throws SQLException {
+    public int countServices(String query, String status) throws SQLException { //пагинация
         StringBuilder sql = new StringBuilder(
                 "SELECT count(*) FROM services s JOIN vehicles v ON s.vehicle_id = v.id " +
                         "WHERE (lower(v.plate_number) LIKE ? OR lower(s.issue_description) LIKE ?) "

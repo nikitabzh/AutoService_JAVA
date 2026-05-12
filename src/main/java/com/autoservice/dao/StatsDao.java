@@ -30,7 +30,7 @@ public class StatsDao {
 
     private int singleValue(String sql) throws SQLException {
         try (Connection c = DbUtil.getConnection(); PreparedStatement p = c.prepareStatement(sql); ResultSet rs = p.executeQuery()) {
-            rs.next();
+            rs.next();// сразу переход к строке
             return rs.getInt(1);
         }
     }

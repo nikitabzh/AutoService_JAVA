@@ -7,7 +7,7 @@ public class Owner {
     private String middleName;
     private String phone;
 
-    public Owner() {
+    public Owner() {//JSP, сервлеты, фреймворки создают объект и заполняют через set...()
     }
 
     public Owner(int id, String lastName, String firstName, String middleName, String phone) {
@@ -62,7 +62,7 @@ public class Owner {
         return String.format("%s %s %s", escape(lastName), escape(firstName), escape(middleName));
     }
 
-    private static String escape(String value) {
+    private static String escape(String value) { //защита от XSS
         return value == null ? "" : value.replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     }
 }

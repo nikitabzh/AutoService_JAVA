@@ -4,7 +4,7 @@ import java.sql.Date;
 
 public class Service {
     private int id, vehicleId;
-    private Integer employeeId;
+    private Integer employeeId; //может быть null
     private Date serviceDate, completedDate;
     private String issueDescription, repairDescription;
     private String vehiclePlate, employeeName, partsUsed; // Для вывода в таблице

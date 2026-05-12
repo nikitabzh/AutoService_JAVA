@@ -7,7 +7,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OwnerDao {
+    
+    
+    
     public List<Owner> findOwners(String query, int page, int pageSize) throws SQLException {
+        
+        
         int offset = (page - 1) * pageSize;
         String sql = "SELECT id, last_name, first_name, middle_name, phone FROM owners WHERE " +
                 "(lower(last_name) LIKE ? OR lower(first_name) LIKE ? OR lower(middle_name) LIKE ? OR phone LIKE ?) " +
@@ -57,7 +62,7 @@ public class OwnerDao {
     }
 
     public void save(Owner owner) throws SQLException {
-        if (owner.getId() > 0) {
+        if (owner.getId() > 0) { // ID уже есть
             String sql = "UPDATE owners SET last_name = ?, first_name = ?, middle_name = ?, phone = ? WHERE id = ?";
             try (Connection c = DbUtil.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
                 p.setString(1, owner.getLastName());
@@ -77,7 +82,7 @@ public class OwnerDao {
                 p.executeUpdate();
                 ResultSet generated = p.getGeneratedKeys();
                 if (generated.next()) {
-                    owner.setId(generated.getInt(1));
+                    owner.setId(generated.getInt(1)); //получ. актуальный ID
                 }
             }
         }

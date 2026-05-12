@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 @WebServlet(name = "HomeServlet", urlPatterns = "/")
-public class HomeServlet extends HttpServlet {
+public class HomeServlet extends HttpServlet {// становится полноценным обработчиком HTTP запросов
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.getRequestDispatcher("/WEB-INF/views/index.jsp").forward(req, resp);

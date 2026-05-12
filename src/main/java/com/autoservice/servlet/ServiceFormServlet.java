@@ -1,22 +1,21 @@
 package com.autoservice.servlet;
 
-import com.autoservice.dao.EmployeeDao;
-import com.autoservice.dao.ServiceDao;
+import com.autoservice.service.EmployeeService;
+import com.autoservice.service.RepairService;
 import com.autoservice.model.Service;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.IOException;
 import java.sql.Date;
 import java.sql.SQLException;
 
 @WebServlet(name = "ServiceFormServlet", urlPatterns = "/service/*")
 public class ServiceFormServlet extends HttpServlet {
-    private final ServiceDao serviceDao = new ServiceDao();
-    private final EmployeeDao employeeDao = new EmployeeDao();
+    private final RepairService repairService = new RepairService();
+    private final EmployeeService employeeService = new EmployeeService();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -24,14 +23,12 @@ public class ServiceFormServlet extends HttpServlet {
         if (idStr != null && idStr.startsWith("/")) idStr = idStr.substring(1);
         try {
             if (idStr != null && !idStr.isEmpty()) {
-                Service service = serviceDao.findById(Integer.parseInt(idStr));
+                Service service = repairService.getRepairById(Integer.parseInt(idStr));
                 req.setAttribute("service", service);
             }
-            req.setAttribute("employees", employeeDao.findAll());
+            req.setAttribute("employees", employeeService.getAllEmployees());
             req.getRequestDispatcher("/WEB-INF/views/service-form.jsp").forward(req, resp);
-        } catch (SQLException e) {
-            throw new ServletException(e);
-        }
+        } catch (SQLException e) { throw new ServletException(e); }
     }
 
     @Override
@@ -39,7 +36,7 @@ public class ServiceFormServlet extends HttpServlet {
         String action = req.getParameter("action");
         try {
             if ("delete".equals(action)) {
-                serviceDao.delete(Integer.parseInt(req.getParameter("id")));
+                repairService.deleteRepair(Integer.parseInt(req.getParameter("id")));
             } else {
                 Service s = new Service();
                 String id = req.getParameter("id");
@@ -56,11 +53,9 @@ public class ServiceFormServlet extends HttpServlet {
                 String compDate = req.getParameter("completedDate");
                 s.setCompletedDate((compDate != null && !compDate.isBlank()) ? Date.valueOf(compDate) : null);
 
-                serviceDao.save(s);
+                repairService.saveRepair(s);
             }
             resp.sendRedirect(req.getContextPath() + "/services");
-        } catch (Exception e) {
-            throw new ServletException(e);
-        }
+        } catch (Exception e) { throw new ServletException(e); }
     }
 }
